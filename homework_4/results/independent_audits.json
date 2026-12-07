@@ -23,5 +23,24 @@
     "selection_json_identical": true,
     "summary_identical_except_elapsed_seconds": true,
     "figure_byte_and_pixel_identical": true
+  },
+  "final_verification": {
+    "tested_computational_commit": "f26475203dc44b7e3f6e904988e435fc9502fe26",
+    "change": "Q1(b): explicitly include S->B alongside S->D->B to accommodate within-department differences in the illustrative table.",
+    "code_inputs_and_numerical_results_unchanged": true,
+    "theory_all_required_subparts_passed": true,
+    "independent_empirical_checks": 1173,
+    "full_anonymous_clone_rerun": {
+      "passed": true,
+      "bootstrap_replicates": 1000,
+      "verification_checks": 2178,
+      "csv_files_byte_identical": 8,
+      "json_files_identical_except_recorded_runtime": 5,
+      "figures_byte_and_pixel_identical": 2,
+      "mismatches": []
+    },
+    "final_pdf_sha256": "d6e5d0b29d35ce7b3e8616e1f488b4fbad87b95100154d9b9bf84bc130b59fe7",
+    "final_pdf_pages": 5,
+    "final_pdf_all_pages_visually_checked": true
   }
 }
