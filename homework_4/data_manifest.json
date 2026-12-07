@@ -1,0 +1,35 @@
+{
+  "files": [
+    {
+      "path": "data/ATE_Estimation_with_Machine_Learning.ipynb",
+      "sha256": "18daf463a984cfec90e9161671e7d7bc48c47ec1b6c2a3995c80abcbc691f2c9",
+      "bytes": 25800
+    },
+    {
+      "path": "data/assignment-4.pdf",
+      "sha256": "ebdaa6657c51c5fac024bba4fb46f9a8d6f93a3a966eebcf4a4e26a44e692b6a",
+      "bytes": 191017
+    },
+    {
+      "path": "data/fairness_data.csv.gz",
+      "sha256": "00a2016f3b62dc60dde9fa252aa6b1d6cdde3c5f5ccfe4d9e6b9ad4f3de87e7a",
+      "bytes": 766406,
+      "uncompressed_sha256": "c01d3748b819205ad141a43c1aa535fae705207fa37b60a3ce23e33f4e4ea156"
+    },
+    {
+      "path": "data/nswre74_treated.txt",
+      "sha256": "e7b742fe0ff07a0f45e129b4ff108bb9611cd83d53604732c48a8a0a3e20eda3",
+      "bytes": 29785
+    },
+    {
+      "path": "data/psid_controls.txt",
+      "sha256": "73ffcdd8feb7f965f8e1de9bfdb80a095542c7a95ce7f56b2e2b2a9716e858cc",
+      "bytes": 400890
+    },
+    {
+      "path": "data/source_provenance.json",
+      "sha256": "f7474eebacd0daaaa609e31ea600cefae180bd108d1a75ffd74a12273e18fbb8",
+      "bytes": 926
+    }
+  ]
+}

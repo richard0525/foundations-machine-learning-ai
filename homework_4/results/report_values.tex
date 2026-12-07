@@ -1,0 +1,18 @@
+\newcommand{\QTwoRows}{Outcome plug-in (refitting bootstrap) & 935.36 & $[-329.69,\ 2,470.85]$ \\
+Augmented ATT (notebook saved) & 1,300.98 & $[-321.71,\ 2,923.67]$ \\
+Augmented ATT (fresh rerun) & 1,296.27 & $[-323.39,\ 2,915.93]$ \\}
+\newcommand{\QTwoComparison}{The plug-in is \$365.62 below the notebook's saved augmented estimate. The fresh augmented result differs from that saved value by \$4.71. An out-of-fold plug-in contrast is \$1,086.93, so both cross-fitting and residual correction contribute to the difference.}
+\newcommand{\BootstrapLow}{-329.69}
+\newcommand{\BootstrapHigh}{2,470.85}
+\newcommand{\BootstrapComparison}{The bootstrap standard error is \$719.13, and the interval width is \$2,800.54, versus \$3,245.38 for the notebook's saved interval. The plug-in interval includes zero; the notebook's interval includes zero.}
+\newcommand{\QThreeProtocol}{ The split contains 27,132/9,045/9,045 rows. The eight candidates combine 150/300 boosting iterations, 15/31 maximum leaves, and L2 penalties 0/5; learning rate is 0.1, minimum leaf size 20, and early stopping is disabled. There are 23 exact duplicate rows beyond the first occurrence, including 5 test rows matching a training row; they are retained under the row-sampling protocol.}
+\newcommand{\SyntheticRows}{FTU & 84.39 & -0.16829 & -0.16997 & -0.24743 \\
+Uniform probability average & 83.48 & -0.00214 & +0.06133 & -0.15499 \\
+Uniform logit average & 83.48 & -0.00036 & +0.06215 & -0.18343 \\}
+\newcommand{\SexRows}{FTU & 84.26 & -0.06463 & -0.09162 & -0.06593 \\
+Uniform probability average & 84.21 & -0.06199 & -0.08936 & -0.06408 \\
+Uniform logit average & 84.21 & -0.06193 & -0.08934 & -0.06403 \\}
+\newcommand{\SyntheticInterpretation}{FTU reaches 84.39\% (above 83\%), and probability averaging reaches 83.48\% (above 81\%). Absolute gaps shrink (DP: 0.16829 to 0.00214, EO: 0.16997 to 0.06133, PP: 0.24743 to 0.15499), while accuracy drops by 0.91 percentage points. The all-zero majority baseline is 83.49\%: the averaged classifier predicts positive on only 13 of 9,045 rows, with 6 true positives (recall 0.40\%). Thus the smaller gaps come with a largely majority-class decision rule; the requested accuracy threshold alone does not establish useful positive-class detection.}
+\newcommand{\SyntheticModels}{Selected FTU/included models use 150/150 iterations, 31/15 maximum leaves, and L2 penalty 5/5, respectively.}
+\newcommand{\SexModels}{Selected FTU/included models use 150/150 iterations, 15/15 maximum leaves, and L2 penalty 5/5, respectively.}
+\newcommand{\SexInterpretation}{With sex as sensitive, accuracy changes from 84.26\% to 84.21\%. The absolute DP, EO, and PP gaps decrease by only 0.00263, 0.00227, and 0.00185, respectively. These changes are much smaller than in the synthetic experiment, and substantial disparities remain. The logit-average sensitivity yields the same hard classifications and very similar sex-group gaps. Small point-estimate changes on one split should not be interpreted as a universal fairness improvement.}

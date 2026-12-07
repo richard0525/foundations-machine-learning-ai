@@ -5,12 +5,12 @@ Reproducible course homework code. Each assignment lives in its own directory.
 - [homework_1/](homework_1/): theoretical solutions, ALE residual diagnostics, and custom PyTorch models.
 - [homework_2/](homework_2/): taxi uncertainty, retail categorical encodings, and random features versus an MLP.
 - [homework_3/](homework_3/): Poisson boosting, hyperparameter selection, and boosting generalization experiments.
-- Future assignments will use `homework_4/` and so on when completed.
+- [homework_4/](homework_4/): causal DAGs, job-training ATT estimation with bootstrap uncertainty, and fairness under measurement error.
 
 Course repository: https://github.com/richard0525/foundations-machine-learning-ai
 
-Written submission: [Homework 1 solution PDF](homework_1/results/solution.pdf).
-The PDF contains clickable repository links and the commands below.
+Each homework directory includes its written solution PDF and runnable code.
+The solution PDFs contain clickable repository links.
 
 ## Run Homework 1
 
@@ -80,3 +80,21 @@ All input data, 1,040 grid-search scores, boosting results, predictions, and
 figures are included. No account, API key, or GPU is needed. The code checks data
 hashes and can regenerate every numerical result. To rebuild the written PDF,
 install LaTeX and run `.venv-hw3/bin/python homework_3/build_report.py`.
+
+## Run Homework 4
+
+See [Homework 4 instructions](homework_4/README.md) and the
+[solution PDF](homework_4/results/HW4_Solutions.pdf). Use a separate Python 3.12 environment:
+
+```bash
+python3.12 -m venv .venv-hw4
+.venv-hw4/bin/python -m pip install -r homework_4/requirements-lock.txt
+.venv-hw4/bin/python homework_4/run.py --jobs 4
+.venv-hw4/bin/python homework_4/verify.py
+```
+
+All inputs, the assigned reference notebook, 1,000 full-refit bootstrap estimates,
+and fairness test predictions are included. Input checksums are verified before
+training. No account, API key, or GPU is needed. The full bootstrap takes roughly
+15–30 minutes depending on hardware. LaTeX is optional; run
+`.venv-hw4/bin/python homework_4/build_report.py` to rebuild the included PDF.

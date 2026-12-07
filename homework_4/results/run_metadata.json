@@ -1,0 +1,15 @@
+{
+  "python": "3.12.14",
+  "platform": "macOS-14.4-arm64-arm-64bit",
+  "part": "all",
+  "bootstrap_reps": 1000,
+  "jobs": 4,
+  "libraries": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "sklearn": "1.7.2",
+    "matplotlib": "3.10.7",
+    "joblib": "1.5.2"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "q2_literal_notebook_and_plugin_audit": {
+    "passed": true,
+    "literal_notebook_ATT": 1296.2737891012798,
+    "literal_notebook_SE": 826.3567011889418,
+    "independent_plugin_ATT": 935.356356534012,
+    "checks": [
+      "All five notebook nuisance/data vectors agree",
+      "Original notebook feature construction and parsing agree",
+      "All full-sample plugin potential-outcome predictions agree"
+    ]
+  },
+  "q2_bootstrap_independent_rep0": {
+    "replicate": 0,
+    "independent_att": 792.0070876528708,
+    "n_treated": 197,
+    "indices_sha256": "fc062e0c39b64ec9df19d11466f93309bdfddebea97c2f3764dbdda483ed3573"
+  },
+  "q3_independent_checks_passed": 134,
+  "q3_selected_model_refits_exact": true,
+  "q3_full_wrapper_reproduction": {
+    "csv_byte_identical": 5,
+    "selection_json_identical": true,
+    "summary_identical_except_elapsed_seconds": true,
+    "figure_byte_and_pixel_identical": true
+  }
+}

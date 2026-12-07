@@ -1,0 +1,196 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.7in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,array}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={Homework 4 Solutions},pdfauthor={Ruochen Wang}}
+\makeatletter
+\def\ps@hwfour{\def\@oddhead{\small Ruochen Wang \quad | \quad Foundations of Machine Learning and AI \quad | \quad HW4\hfill\thepage}\let\@evenhead\@oddhead\def\@oddfoot{}\def\@evenfoot{}}
+\makeatother
+\pagestyle{hwfour}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\tabcolsep}{5pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\input{results/report_values.tex}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Homework 4 Solutions}\\[6pt]
+{\large Ruochen Wang}\\[3pt]
+Data 37711: Machine Learning \& AI Part I \quad Fall 2026
+\end{center}
+\textbf{Course repository:} \url{https://github.com/richard0525/foundations-machine-learning-ai}\\
+\textbf{HW4 code, data, and results:} \href{https://github.com/richard0525/foundations-machine-learning-ai/tree/main/homework_4}{\texttt{homework\_4/}} \quad
+\href{https://github.com/richard0525/foundations-machine-learning-ai/blob/main/homework_4/README.md}{Run instructions}
+
+\section*{1. Explaining observational associations}
+\textbf{(a) Smoking and COVID-19 severity.}
+A possible explanation is selection bias. Let $S$ be smoking, $V$ COVID-19 severity, and $H$ hospitalization or study inclusion. Both smoking-related symptoms and severe COVID-19 may increase inclusion:
+\[
+S\longrightarrow H\longleftarrow V,\qquad \text{analysis restricted to }H=1.
+\]
+$H$ is a collider. Conditioning on it can induce a negative association: a smoker may enter with milder COVID-19, whereas a nonsmoker may need more severe disease to enter. This does not require a protective causal effect of smoking. It is a possible explanation, not an identified mechanism; the cited review also does not establish protection [1].
+
+\textbf{(b) Admissions and Simpson's paradox.}
+Let $S$ denote sex, $D$ department, and $B$ admission. Overall admission rates are weighted averages:
+\[
+\Pr(B=1\mid S=s)=\sum_d\Pr(B=1\mid S=s,D=d)\Pr(D=d\mid S=s).
+\]
+Women may apply more often to highly selective departments, so their aggregate rate uses different weights. An illustrative example (not historical Berkeley counts) is:
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Department & Women admitted/applicants & Men admitted/applicants\\\midrule
+Selective & $27/90=30\%$ & $2/10=20\%$\\
+Less selective & $9/10=90\%$ & $72/90=80\%$\\
+Overall & $36/100=36\%$ & $74/100=74\%$\\\bottomrule
+\end{tabular}
+\end{center}
+Women have the higher rate within both departments but the lower overall rate. A plausible DAG is $S\to D\to B$, possibly with an additional $S\to B$ arrow for within-department treatment. Department choice can reflect prior opportunities; conditioning on it does not settle questions about earlier-stage discrimination [2].
+
+\section*{2. The effect of job training on participants}
+\textbf{(a) Why target ATT?}
+Write $g(x)=\Pr(A=1\mid X=x)$, $p_1=\Pr(A=1)$, and $Q_a(x)=\E[Y\mid A=a,X=x]$. Then
+\[
+\tau^{\rm ATT}=\int[Q_1(x)-Q_0(x)]\,\underbrace{\frac{g(x)p(x)}{p_1}}_{p(x\mid A=1)}\,dx.
+\]
+Rarely treated groups receive little weight, reducing the need to extrapolate their treated outcomes. ATT still needs comparable controls for actual participants: it does not solve $g(x)\approx1$. Under consistency and conditional exchangeability it equals $\E[Y(1)-Y(0)\mid A=1]$, the average causal earnings gain for those who enrolled. This captures the program's effect on participants, but need not describe expansion to all eligible people.
+
+\textbf{(b) Plug-in estimator.}
+Fit an outcome regression $\widehat Q(a,x)$, predict each treated person's outcome at both treatment values, and average only over treated rows:
+\[
+\boxed{\widehat\tau^{\rm ATT}_{Q}=\frac{1}{n_1}\sum_{i:A_i=1}
+[\widehat Q(1,X_i)-\widehat Q(0,X_i)]},\qquad n_1=\sum_i A_i.
+\]
+Compared with the ATE plug-in, the change is the distribution over which the predicted contrasts are averaged.
+
+\newpage
+\section*{2. Job-training estimates and uncertainty (continued)}
+\textbf{(c) Data, model, and comparison.}
+Use the assigned notebook's 2,675 observations: 185 NSW participants and 2,490 PSID controls. The outcome is 1978 earnings (\texttt{RE78}, dollars). Following its preparation, drop \texttt{nodegree} and use age, education, black, Hispanic, married, 1974 and 1975 earnings, and indicators that those earnings are positive. Append treatment as a tenth model input. Fit the same single outcome forest: 500 regression trees, unrestricted depth, \texttt{random\_state=42}, and the remaining scikit-learn defaults. Fit on all rows and apply part (b); no trimming is used.
+
+The notebook uses an ATT-specific augmented estimator with out-of-fold nuisance predictions:
+\[
+\widehat\tau_{\rm aug}^{\rm ATT}=\frac{1}{n_1}\sum_i
+\left[A_i(Y_i-\widehat Q_{0i})-(1-A_i)\frac{\widehat g_i}{1-\widehat g_i}(Y_i-\widehat Q_{0i})\right].
+\]
+Its outcome model uses 10-fold cross-fitting; its propensity model uses 10 stratified folds and a 100-tree classification forest with maximum depth 5. The comparison below distinguishes the notebook's saved output from a fresh run with the pinned software versions.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Estimator & ATT (\$) & 95\% interval (\$)\\\midrule
+\QTwoRows
+\bottomrule\end{tabular}
+\end{center}
+\QTwoComparison{} The plug-in relies on outcome modeling and can retain regularization bias. The augmented method adds propensity-weighted residual corrections. The notebook's later trimmed result targets a different population.
+
+\textbf{(d) Refitting bootstrap.}
+Draw 1,000 independent bootstrap samples of size 2,675, sampling complete $(X,A,Y)$ rows with replacement. In every sample, refit the same 500-tree forest and recompute part (b) over that sample's treated rows, including repeats. Fix the forest seed at 42 and use bootstrap seed 20261206. The nominal 95\% percentile interval is
+\[
+\boxed{[\operatorname{quantile}_{.025}(\widehat\tau^{*(b)}),
+\operatorname{quantile}_{.975}(\widehat\tau^{*(b)})]=[\BootstrapLow,\BootstrapHigh]\text{ dollars}.}
+\]
+\BootstrapComparison{}
+These are different uncertainty procedures for different estimators: the notebook uses an influence-score normal interval, while the plug-in interval resamples and refits the entire estimation procedure. A narrower interval is not automatically better coverage. The bootstrap does not remove outcome-model bias, poor overlap, or unobserved confounding; its 95\% coverage is nominal.
+\begin{center}
+\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{results/q2_diagnostics.png}
+{\small Left: refitting bootstrap distribution. Right: out-of-fold propensities show limited treatment/control overlap.}
+\end{minipage}
+\end{center}
+
+\newpage
+\section*{3. Fairness under measurement error}
+\textbf{(a) Meaning of the three statistics.}
+Let $S=\sigma(\widehat f(X))\in[0,1]$ be the predicted probability and $R=Y-S$ the residual. For a fixed fitted model, independent evaluation data, and nonempty conditioning groups, the infinite-data limits are
+\begin{align*}
+\mathrm{DP}&=\E[S\mid Z=1]-\E[S\mid Z=0],\\
+\mathrm{EO}&=\E[S\mid Z=1,Y=1]-\E[S\mid Z=0,Y=1],\\
+\mathrm{PP}&=\E[|R|\mid Z=1]-\E[|R|\mid Z=0].
+\end{align*}
+Each is zero exactly when its two displayed conditional means are equal. Their relationship to distributional criteria is:
+\begin{itemize}
+\item \textbf{DP:} $S\perp Z$ (demographic parity in distribution) implies DP$=0$.
+\item \textbf{EO:} $S\perp Z\mid Y=1$ (equal opportunity in distribution) implies EO$=0$. Equalized odds, $S\perp Z\mid Y$, additionally requires the analogous condition at $Y=0$; the assigned EO statistic does not check that stratum.
+\item \textbf{PP:} identical residual distributions across groups, $R\perp Z$, imply PP$=0$; $|R|\perp Z$ already suffices. The statistic is the difference in group mean absolute errors.
+\end{itemize}
+These implications are generally one-way: equal means need not imply equal distributions. Despite its label, the assigned PP is not the usual positive-predictive-value parity or sufficiency condition $Y\perp Z\mid S$. Even perfect group calibration only gives $\E[|Y-S|\mid S=s,Z=z]=2s(1-s)$; different group distributions of $S$ can yield different mean absolute errors.
+
+\textbf{Prediction convention.}
+Part (a) writes $f$ as a logit, whereas part (d) explicitly defines $f$ as a probability. The main results follow part (d): train a probabilistic classifier $\widehat p(x,z)$ and evaluate
+\[
+\widehat p_{\rm inv}(x)=\tfrac12[\widehat p(x,0)+\widehat p(x,1)].
+\]
+This is uniform averaging over the two sensitive values, not averaging according to their empirical frequencies. To cover a literal logit reading of part (c), also report
+\[
+\widehat p_{\rm logit}(x)=\sigma\!\left(\tfrac12[\operatorname{logit}\widehat p(x,0)+\operatorname{logit}\widehat p(x,1)]\right).
+\]
+The implementation uses the model's raw scores for this second expression. The two probabilities can differ. For two equally weighted finite logits, both give the same classification at threshold $1/2$ (including a consistent tie convention), but their DP, EO, and PP may differ. No sigmoid is applied twice.
+
+\textbf{Evaluation protocol for (b), (c), and (e).}
+Use all 45,222 supplied rows and the provided \texttt{income} label. All 105 columns are numeric or Boolean and none is missing; the supplied one-hot encoding is retained. Reserve 20\% for testing, then split the remainder into 60\% training and 20\% validation using seeds 2026 and 2027, stratifying on the joint $(Y,Z,\mathrm{sex})$ groups. The same rows are used across all methods. For each feature set, select a histogram gradient-boosted decision-tree classifier by validation accuracy, breaking ties by validation log loss and then fixed grid order. Retain the selected training-only fit for final test evaluation; validation rows are not used for refitting.\QThreeProtocol
+
+Report accuracy at probability threshold $1/2$ and the three signed probability-based gaps, always group 1 minus group 0. Smaller absolute gaps indicate closer agreement on that particular diagnostic. All reported labels are the supplied measured outcomes $Y$, not the unobserved clean $\widetilde Y$ in Figure 1.
+
+\newpage
+\section*{3. Synthetic sensitive attribute (continued)}
+\textbf{(b) Fairness through unawareness (FTU).}
+Predict \texttt{income} using every supplied predictor except \texttt{Z}; in particular, retain \texttt{sex} and all other non-sensitive predictors for this experiment.
+
+\textbf{(c) Include the sensitive feature, then average it out.}
+Fit using all predictors including \texttt{Z}. For each test row, predict after setting $\texttt{Z}=0$ and again after setting $\texttt{Z}=1$, holding all other features fixed; average the two probabilities. The separate logit-average row uses the same fitted model and changed-input predictions.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Synthetic $Z$ & Accuracy (\%) & DP & EO & PP\\\midrule
+\SyntheticRows
+\bottomrule\end{tabular}
+\end{center}
+\SyntheticInterpretation\par
+\SyntheticModels
+
+\textbf{(d) Why the ideal averaged predictor uses only $P$.}
+Figure 1 is $P\to\widetilde Y\to Y\leftarrow Z\to W$, with $X=(P,W)$. Its Markov factorization is
+\[
+p(p,z,w,t,y)=p(p)\,p(z)\,p(w\mid z)\,p(t\mid p)\,p(y\mid t,z),\qquad t=\widetilde Y.
+\]
+Conditioning on $Z$ blocks the path $W\leftarrow Z\to Y$, so $Y\perp W\mid(P,Z)$. Therefore
+\begin{align*}
+f(p,w,z)&=\Pr(Y=1\mid P=p,W=w,Z=z)\\
+&=\sum_t\Pr(Y=1\mid\widetilde Y=t,Z=z)\Pr(\widetilde Y=t\mid P=p)
+=:q(p,z),\\
+f^{\rm inv}(p,w)&=\frac1{|\mathcal Z|}\sum_{z\in\mathcal Z}q(p,z)=:h(p).
+\end{align*}
+Thus $f^{\rm inv}$ depends only on $P$, as required. The conditional probabilities must be defined on the combinations being averaged; common support, or an explicitly specified structural extension, is needed when a changed $(p,w,z)$ combination otherwise has zero probability.
+
+Ignoring $Z$ does not achieve this automatically: $W$ is a proxy for $Z$, and the open route $W\leftarrow Z\to Y$ lets FTU predict the measurement error. Explicitly conditioning on $Z$ blocks that route, after which fixed-weight averaging removes $Z$ from the predictor. In the stipulated graph $P\perp Z$, so the ideal $h(P)$ also has demographic parity. A finite fitted model need only approximate this property.
+
+This proof does \emph{not} imply EO and PP must vanish against the biased observed $Y$. Conditioning on $Y$ opens the collider $\widetilde Y\to Y\leftarrow Z$, and label-error rates can differ across groups. Nor does averaging prove recovery of the clean probability $\Pr(\widetilde Y=1\mid P)$ without assumptions on the measurement mechanism.
+
+\newpage
+\section*{3. Sex as the sensitive attribute (continued)}
+\textbf{(e) Repeat with the real sensitive feature.}
+Drop synthetic \texttt{Z} entirely. The FTU model additionally excludes \texttt{sex}; the included-feature model retains \texttt{sex}, then averages predictions at its two encoded values. All other predictors and the supplied outcome are retained. In the tables, group 1 is \texttt{sex=True} and group 0 is \texttt{sex=False}; the signs use these encodings rather than assuming an undocumented coding convention.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Sensitive feature: sex & Accuracy (\%) & DP & EO & PP\\\midrule
+\SexRows
+\bottomrule\end{tabular}
+\end{center}
+\SexModels\par
+\SexInterpretation
+\begin{center}
+\includegraphics[width=0.98\linewidth]{results/q3_fairness.png}
+\end{center}
+{\small Signed test-set gaps for FTU and probability averaging; bars show approximate 95\% intervals conditional on the fitted models. Each statistic is assessed separately; improvement on one does not establish all distributional fairness criteria.}
+
+The synthetic DAG is a modeling assumption for the constructed $Z$ experiment, not an established graph for sex and income. Removing or averaging sex can leave proxy information in relationship, occupation, and other predictors, and the conditional-independence argument in (d) need not hold. Moreover, the file does not contain a separate clean-income column: dropping $Z$ does not undo its existing outcome measurement error. This real-sensitive comparison therefore uses the available labels and cannot establish fairness relative to an unavailable clean outcome.
+
+\textbf{References and reproducible results.}
+\begin{enumerate}
+\item T. Wenzl (2020), \href{https://publications.jrc.ec.europa.eu/repository/handle/JRC121837}{Smoking and COVID-19}, European Commission JRC121837.
+\item P. J. Bickel, E. A. Hammel, and J. W. O'Connell (1975), \href{https://www.science.org/doi/abs/10.1126/science.187.4175.398}{Sex Bias in Graduate Admissions: Data from Berkeley}. The toy table in 1(b) illustrates the assignment's stated reversal, not the paper's original counts.
+\item V. Veitch, \href{https://github.com/vveitch/causality-tutorials/blob/429db892157610bfb52f9b0a010b59b3e8ac4baa/ATE_Estimation_with_Machine_Learning.ipynb}{ATT estimation notebook}, snapshot \texttt{429db8921576}. The exact notebook and input data are included in the submission repository.
+\item \href{https://github.com/richard0525/foundations-machine-learning-ai/tree/main/homework_4}{Homework 4 repository}: full bootstrap replicates, nuisance and test predictions, split assignments, model-selection scores, figures, and \href{https://github.com/richard0525/foundations-machine-learning-ai/blob/main/homework_4/README.md}{run instructions}.
+\end{enumerate}
+\end{document}

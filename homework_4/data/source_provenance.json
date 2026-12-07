@@ -1,0 +1,20 @@
+{
+  "notebook": {
+    "url": "https://github.com/vveitch/causality-tutorials/blob/main/ATE_Estimation_with_Machine_Learning.ipynb",
+    "git_blob_sha": "e4e231cd61940b14f6a72c41f1391f9a265a071a",
+    "repository_commit": "429db892157610bfb52f9b0a010b59b3e8ac4baa",
+    "local_sha256": "18daf463a984cfec90e9161671e7d7bc48c47ec1b6c2a3995c80abcbc691f2c9"
+  },
+  "data": [
+    {
+      "url": "https://github.com/anishazaveri/austen_plots/blob/master/data/imbens-raw/psid_controls.txt",
+      "git_blob_sha": "66c1870bddf3734820295989837f53e80c1f1333",
+      "local_sha256": "73ffcdd8feb7f965f8e1de9bfdb80a095542c7a95ce7f56b2e2b2a9716e858cc"
+    },
+    {
+      "url": "https://github.com/anishazaveri/austen_plots/blob/master/data/imbens-raw/nswre74_treated.txt",
+      "git_blob_sha": "e9917c60280fea68f23a87a45ae2690502bceb66",
+      "local_sha256": "e7b742fe0ff07a0f45e129b4ff108bb9611cd83d53604732c48a8a0a3e20eda3"
+    }
+  ]
+}

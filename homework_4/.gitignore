@@ -1,0 +1,6 @@
+__pycache__/
+.venv*/
+.cache/
+results/*.aux
+results/*.log
+results/*.out

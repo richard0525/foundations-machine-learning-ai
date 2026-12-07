@@ -1,0 +1,90 @@
+{
+  "n": 2675,
+  "n_treated": 185,
+  "n_control": 2490,
+  "outcome": "RE78 (1978 earnings, dollars)",
+  "covariates": [
+    "age",
+    "education",
+    "black",
+    "hispanic",
+    "married",
+    "RE74",
+    "RE75",
+    "pos74",
+    "pos75"
+  ],
+  "outcome_model": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 500,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "plugin_att": 935.356356534012,
+  "bootstrap": {
+    "replicates": 1000,
+    "seed": 20261206,
+    "method": "ordinary nonparametric pairs bootstrap, n rows with replacement; refit the 500-tree forest and re-average over resampled treated rows",
+    "interval": "percentile, NumPy linear quantiles at .025 and .975",
+    "ci95": [
+      -329.69412151566274,
+      2470.8454234413357
+    ],
+    "standard_error": 719.1311917455737,
+    "replicate_mean": 910.0434379488959,
+    "replicate_median": 863.7742503817389,
+    "model_random_state": 42
+  },
+  "notebook_published": {
+    "att": 1300.9807431649592,
+    "ci95": [
+      -321.711685594659,
+      2923.673171924577
+    ]
+  },
+  "notebook_rerun": {
+    "att": 1296.2737891012798,
+    "standard_error": 826.3567011889418,
+    "ci95": [
+      -323.3853452290459,
+      2915.9329234316056
+    ],
+    "crossfit_plugin_att": 1086.925769816608,
+    "sanity_outcome_test_mse": 105708374.14159572,
+    "sanity_outcome_baseline_mse": 246319790.55062827,
+    "sanity_propensity_test_log_loss": 0.07789407933364972,
+    "sanity_propensity_baseline_log_loss": 0.21817471356014154,
+    "propensity_min": 9.795001753249718e-05,
+    "propensity_max": 0.9255903296784862,
+    "treated_propensity_quantiles": [
+      0.0046883071154480566,
+      0.1700118119897287,
+      0.6977147872487098,
+      0.9032530878793892,
+      0.9255903296784862
+    ],
+    "control_propensity_quantiles": [
+      9.795001753249718e-05,
+      0.00035436009691977474,
+      0.0028619619036542817,
+      0.054594946251919005,
+      0.9191808581680152
+    ],
+    "notes": "Untrimmed ATT; historical notebook outputs may differ under newer library versions."
+  },
+  "elapsed_seconds": 1384.540651334013
+}
